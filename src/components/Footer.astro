@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="footer-copy">
     <span>© {year} Eoin McAllister</span>
-    <span>ML engineer focused on reinforcement learning and production ML systems.</span>
+    <span>Focused on reinforcement learning, evaluation, and production ML systems.</span>
   </div>
   <div class="footer-links">
     <a href="https://github.com/graylayer-labs" target="_blank" rel="noopener">GitHub</a>
@@ -16,12 +16,14 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    border-top: 0.5px solid var(--color-border);
-    padding: 18px var(--space-page);
+    border-top: 1px solid var(--color-border);
+    padding: 20px var(--space-page) 28px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 24px;
+    width: min(100%, var(--site-width));
+    margin: 0 auto;
   }
 
   .footer-copy {
@@ -29,7 +31,7 @@ const year = new Date().getFullYear();
     flex-direction: column;
     gap: 6px;
     font-size: 10px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     color: var(--color-text-faint);
     text-transform: uppercase;
   }
@@ -43,7 +45,7 @@ const year = new Date().getFullYear();
 
   .footer-links a {
     font-size: 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-text-faint);
   }

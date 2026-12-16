@@ -16,31 +16,33 @@ const { tag, title, description } = Astro.props;
 
 <style>
   .page-header {
-    padding: 56px var(--space-page) 40px;
-    max-width: 640px;
+    padding: 40px var(--space-page) 28px;
+    max-width: 860px;
   }
 
   .page-tag {
     display: block;
-    font-size: 9px;
-    letter-spacing: 0.2em;
+    font-size: 10px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-text-faint);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .page-title {
     font-family: var(--font-serif);
-    font-size: clamp(26px, 3.5vw, 40px);
+    font-size: clamp(34px, 5vw, 56px);
     font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 14px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
   }
 
   .page-desc {
-    font-size: 13px;
+    max-width: 700px;
+    font-size: 14px;
     color: var(--color-text-muted);
     font-weight: 300;
-    line-height: 1.8;
+    line-height: 1.85;
   }
 </style>

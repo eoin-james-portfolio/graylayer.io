@@ -10,67 +10,62 @@ import PageHeader from '@/components/PageHeader.astro';
   <PageHeader
     tag="Dummy Project"
     title="Control Console for RL Experiments"
-    description="A placeholder case study used to shape the portfolio structure. The content is illustrative, but the page layout is intended to stay."
+    description="This is a placeholder case study, but the structure is the one I want for real project pages: problem, system, implementation, and routes into code."
   />
 
-  <section class="project-grid">
+  <section class="project-shell">
     <article class="project-main">
-      <div class="project-block">
+      <section class="content-block">
         <span class="block-label">Problem</span>
+        <h2>Experiment data is usually scattered and hard to compare.</h2>
         <p>
-          Experiment workflows tend to sprawl. Configuration lives in one place, run metadata in
-          another, and evaluation results in a third. This dummy project stands in for a tool that
-          gives a single view of experiments, metrics, and artifacts.
+          Configuration, run metadata, logs, and evaluation output often end up split across
+          different tools. This dummy project stands in for a system that centralizes that data so
+          experiments can be compared and traced back to code and configuration.
         </p>
-      </div>
+      </section>
 
-      <div class="project-block">
+      <section class="content-block">
         <span class="block-label">System</span>
         <p>
-          The system collects experiment metadata, stores run history, and exposes a small web UI
-          for comparing runs and tracing results back to code and config. The point of the page is
-          to show the level of detail I want for real project write-ups.
+          The console collects run metadata, stores evaluation output, and exposes a small web UI
+          for comparing runs. The point of this page is not the dummy content itself. It is to
+          prove that a project page on the site can carry enough detail to be useful.
         </p>
-      </div>
+      </section>
 
-      <div class="project-block">
-        <span class="block-label">Implementation notes</span>
+      <section class="content-block">
+        <span class="block-label">Implementation</span>
         <ul>
-          <li>FastAPI service for run metadata and experiment APIs</li>
-          <li>Postgres for structured run storage and queryable comparisons</li>
-          <li>Background workers for metric ingestion and artifact indexing</li>
-          <li>Small frontend for run comparison, filtering, and evaluation views</li>
+          <li>FastAPI service for run metadata, experiment configuration, and comparison APIs</li>
+          <li>Postgres schema for runs, artifacts, evaluation records, and derived summaries</li>
+          <li>Background jobs for metric ingestion and artifact indexing</li>
+          <li>Small frontend focused on filtering, comparison, and drill-down inspection</li>
         </ul>
-      </div>
+      </section>
     </article>
 
-    <aside class="project-side">
-      <div class="side-block">
-        <span class="block-label">Status</span>
-        <p>Placeholder project for design and content decisions.</p>
-      </div>
-
-      <div class="side-block">
+    <aside class="project-rail">
+      <div class="rail-card">
         <span class="block-label">Tech</span>
+        <div class="token-list">
+          <span>Python</span>
+          <span>FastAPI</span>
+          <span>Postgres</span>
+          <span>TypeScript</span>
+        </div>
+      </div>
+      <div class="rail-card">
+        <span class="block-label">What this page is testing</span>
         <ul>
-          <li>Python</li>
-          <li>FastAPI</li>
-          <li>Postgres</li>
-          <li>TypeScript</li>
+          <li>Clear problem statement</li>
+          <li>Readable system summary</li>
+          <li>Concrete implementation notes</li>
+          <li>Easy navigation back to the wider site</li>
         </ul>
       </div>
-
-      <div class="side-block">
-        <span class="block-label">What this page tests</span>
-        <ul>
-          <li>Can a visitor understand the problem quickly?</li>
-          <li>Is the implementation section concrete enough?</li>
-          <li>Does the page make you want to inspect code next?</li>
-        </ul>
-      </div>
-
-      <div class="side-block">
-        <span class="block-label">Navigation</span>
+      <div class="rail-card">
+        <span class="block-label">Next links</span>
         <ul>
           <li><a href="/projects">Back to projects</a></li>
           <li><a href="/research">Research page</a></li>
@@ -82,71 +77,89 @@ import PageHeader from '@/components/PageHeader.astro';
 </BaseLayout>
 
 <style>
-  .project-grid {
+  .project-shell {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
-    border-top: 0.5px solid var(--color-border);
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 0.8fr);
+    gap: 22px;
+    padding: 0 var(--space-page) 56px;
   }
 
-  .project-main,
-  .project-side {
-    padding: 32px var(--space-page) 56px;
+  .content-block,
+  .rail-card {
+    padding: 24px;
+    background: var(--color-surface-strong);
+    border: 1px solid var(--color-border);
   }
 
-  .project-main {
-    border-right: 0.5px solid var(--color-border);
-  }
-
-  .project-block + .project-block,
-  .side-block + .side-block {
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 0.5px solid var(--color-border);
+  .content-block + .content-block,
+  .rail-card + .rail-card {
+    margin-top: 14px;
   }
 
   .block-label {
     display: block;
-    margin-bottom: 14px;
     font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-text-faint);
   }
 
-  .project-main p,
-  .project-main li,
-  .project-side p,
-  .project-side li {
+  .content-block h2 {
+    margin-top: 12px;
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .content-block p,
+  .content-block li,
+  .rail-card p,
+  .rail-card li {
+    margin-top: 14px;
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.85;
     color: var(--color-text-muted);
     font-weight: 300;
   }
 
-  .project-main ul,
-  .project-side ul {
+  .content-block ul,
+  .rail-card ul {
     padding-left: 18px;
   }
 
-  .project-main li + li,
-  .project-side li + li {
-    margin-top: 10px;
+  .content-block li + li,
+  .rail-card li + li {
+    margin-top: 8px;
   }
 
-  .project-side a {
+  .token-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .token-list span {
+    padding: 5px 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-faint);
+  }
+
+  .rail-card a {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: var(--color-border-mid);
   }
 
-  @media (max-width: 860px) {
-    .project-grid {
+  @media (max-width: 920px) {
+    .project-shell {
       grid-template-columns: 1fr;
-    }
-
-    .project-main {
-      border-right: none;
-      border-bottom: 0.5px solid var(--color-border);
     }
   }
 </style>

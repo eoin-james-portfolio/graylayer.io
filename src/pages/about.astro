@@ -14,7 +14,7 @@ import PageHeader from '@/components/PageHeader.astro';
   />
 
   <section class="about-grid">
-    <div class="about-main">
+    <div class="about-main section-card">
       <p>
         My work sits in the gap between promising ideas and reliable systems. I’m interested in
         reinforcement learning, controllable agent behaviour, evaluation, and the engineering work
@@ -32,7 +32,7 @@ import PageHeader from '@/components/PageHeader.astro';
     </div>
 
     <div class="about-side">
-      <div class="detail-block">
+      <div class="detail-block section-card">
         <span class="detail-label">Experience</span>
         <ul>
           <li>Currently building at UrbanFox</li>
@@ -41,7 +41,7 @@ import PageHeader from '@/components/PageHeader.astro';
         </ul>
       </div>
 
-      <div class="detail-block">
+      <div class="detail-block section-card">
         <span class="detail-label">Focus areas</span>
         <ul>
           <li>Reinforcement learning</li>
@@ -51,7 +51,7 @@ import PageHeader from '@/components/PageHeader.astro';
         </ul>
       </div>
 
-      <div class="detail-block">
+      <div class="detail-block section-card">
         <span class="detail-label">Links</span>
         <ul>
           <li><a href="/projects">Projects</a></li>
@@ -68,17 +68,23 @@ import PageHeader from '@/components/PageHeader.astro';
   .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
-    gap: 0;
-    border-top: 0.5px solid var(--color-border);
+    gap: 18px;
+    padding: 0 var(--space-page) 56px;
   }
 
-  .about-main,
   .about-side {
-    padding: 32px var(--space-page) 56px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .section-card {
+    padding: 24px;
+    background: var(--color-surface-strong);
+    border: 1px solid var(--color-border);
   }
 
   .about-main {
-    border-right: 0.5px solid var(--color-border);
     max-width: 760px;
   }
 
@@ -88,12 +94,6 @@ import PageHeader from '@/components/PageHeader.astro';
     color: var(--color-text-muted);
     font-weight: 300;
     margin-bottom: 20px;
-  }
-
-  .detail-block + .detail-block {
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 0.5px solid var(--color-border);
   }
 
   .detail-label {
@@ -126,11 +126,6 @@ import PageHeader from '@/components/PageHeader.astro';
   @media (max-width: 860px) {
     .about-grid {
       grid-template-columns: 1fr;
-    }
-
-    .about-main {
-      border-right: none;
-      border-bottom: 0.5px solid var(--color-border);
     }
   }
 </style>

@@ -4,280 +4,278 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Home"
-  description="Eoin McAllister is an ML engineer building reinforcement learning systems, research prototypes, and production ML infrastructure."
+  description="Eoin McAllister is an ML engineer working on reinforcement learning, evaluation, and production ML infrastructure."
 >
   <section class="hero">
-    <p class="eyebrow">Eoin McAllister</p>
-    <h1 class="hero-title">ML engineer working on reinforcement learning, evaluation, and production ML systems.</h1>
-    <p class="hero-lead">
-      This site is a straightforward overview of my work. The fastest path is:
-      read a project, inspect the code, then use the research and about pages for context.
-    </p>
-
-    <div class="hero-actions">
-      <a href="/projects" class="btn-primary">View projects</a>
-      <a href="/research" class="btn-ghost">Research</a>
-      <a href="/about" class="btn-ghost">About me</a>
-    </div>
-  </section>
-
-  <section class="summary">
-    <div class="summary-item">
-      <span class="summary-label">Current focus</span>
-      <p>Language-conditioned control for RL agents without task-specific retraining.</p>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Background</span>
-      <p>Based in Dublin. Previously Intel. Currently building at UrbanFox.</p>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Typical work</span>
-      <p>RL experiments, evaluation tooling, shared infrastructure, and production ML systems.</p>
-    </div>
-  </section>
-
-  <section class="section featured">
-    <div class="section-heading">
-      <p class="section-kicker">Selected project</p>
-      <h2>One concrete example.</h2>
+    <div class="hero-copy">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Reinforcement learning and ML systems, explained through projects.</h1>
+      <p class="hero-lead">
+        I work on reinforcement learning, evaluation, and production ML systems.
+        This site is organized around concrete work first, with research and background pages for
+        supporting context.
+      </p>
     </div>
 
-    <a href="/projects/control-console" class="feature-card">
-      <div class="feature-main">
-        <span class="card-tag">Dummy project</span>
-        <h3>Control Console for RL Experiments</h3>
-        <p>
-          A placeholder case study for testing the portfolio structure. It represents the kind of
-          project page I want here: problem, architecture, implementation details, and evaluation.
-        </p>
-      </div>
-      <div class="feature-meta">
-        <span>Python</span>
-        <span>FastAPI</span>
-        <span>Postgres</span>
-        <span>Experiment tracking</span>
-      </div>
-    </a>
+    <div class="hero-panel">
+      <p class="panel-label">Quick facts</p>
+      <ul>
+        <li>Based in Dublin</li>
+        <li>Previously Intel</li>
+        <li>Currently building at UrbanFox</li>
+        <li>Current research: language-conditioned control</li>
+      </ul>
+    </div>
   </section>
 
   <section class="section">
-    <div class="section-heading">
-      <p class="section-kicker">Start here</p>
-      <h2>How to read the site.</h2>
+    <div class="section-head">
+      <p class="section-label">Start here</p>
+      <h2>Read one project, then inspect the code.</h2>
     </div>
 
-    <div class="cards">
-      <a href="/projects" class="card">
-        <span class="card-tag">Projects</span>
-        <h3>Code and case studies</h3>
-        <p>Use this first if you want to see implementation choices, tooling, and concrete outputs.</p>
+    <div class="feature-grid">
+      <a href="/projects/control-console" class="feature-card feature-card-primary">
+        <span class="feature-tag">Featured project</span>
+        <h3>Control Console for RL Experiments</h3>
+        <p>
+          Dummy case study used to shape the portfolio. It represents the structure I want for real
+          project pages: problem, system design, implementation notes, and evaluation.
+        </p>
+        <div class="feature-meta">
+          <span>Python</span>
+          <span>FastAPI</span>
+          <span>Postgres</span>
+          <span>Experiment tooling</span>
+        </div>
       </a>
-      <a href="/research" class="card">
-        <span class="card-tag">Research</span>
-        <h3>Technical interests</h3>
-        <p>Use this to see the RL questions I am working on and the kinds of systems problems I care about.</p>
-      </a>
-      <a href="/about" class="card">
-        <span class="card-tag">About</span>
-        <h3>Background</h3>
-        <p>Use this for quick context on experience, focus areas, and where I have worked.</p>
-      </a>
+
+      <div class="feature-stack">
+        <a href="/projects" class="feature-card">
+          <span class="feature-tag">Projects</span>
+          <h3>Case studies and repositories</h3>
+          <p>Project pages first, public repositories second.</p>
+        </a>
+        <a href="/research" class="feature-card">
+          <span class="feature-tag">Research</span>
+          <h3>Current technical focus</h3>
+          <p>What I am working on in RL and what kinds of problems I care about.</p>
+        </a>
+        <a href="/about" class="feature-card">
+          <span class="feature-tag">About</span>
+          <h3>Background and working style</h3>
+          <p>Where I have worked and how I approach engineering problems.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-columns">
+    <div class="section-head">
+      <p class="section-label">Scope</p>
+      <h2>What I usually work on.</h2>
+    </div>
+
+    <div class="columns">
+      <div class="column-card">
+        <span class="column-label">Research</span>
+        <ul>
+          <li>Reinforcement learning architectures</li>
+          <li>Language-conditioned control</li>
+          <li>Evaluation design</li>
+        </ul>
+      </div>
+      <div class="column-card">
+        <span class="column-label">Engineering</span>
+        <ul>
+          <li>Experiment infrastructure</li>
+          <li>Internal ML tools</li>
+          <li>Data and service layers around models</li>
+        </ul>
+      </div>
+      <div class="column-card">
+        <span class="column-label">What this site is for</span>
+        <ul>
+          <li>Show the work clearly</li>
+          <li>Make code easy to reach</li>
+          <li>Keep the writing technical and direct</li>
+        </ul>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .hero,
+  .section {
+    padding: var(--space-section) var(--space-page) 0;
+  }
+
   .hero {
-    padding: var(--space-section) var(--space-page) 52px;
-    max-width: 860px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.95fr);
+    gap: 28px;
   }
 
   .eyebrow,
-  .section-kicker,
-  .summary-label,
-  .card-tag {
+  .section-label,
+  .panel-label,
+  .feature-tag,
+  .column-label {
+    display: block;
     font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-text-faint);
   }
 
-  .eyebrow {
-    margin-bottom: 20px;
-  }
-
-  .hero-title {
+  .hero h1 {
+    margin-top: 16px;
+    max-width: 820px;
     font-family: var(--font-serif);
-    font-size: clamp(34px, 5vw, 58px);
+    font-size: clamp(42px, 6vw, 76px);
     font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    max-width: 780px;
-    margin-bottom: 22px;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
   }
 
   .hero-lead {
-    max-width: 620px;
-    font-size: 14px;
+    margin-top: 22px;
+    max-width: 680px;
+    font-size: 15px;
     line-height: 1.9;
     color: var(--color-text-muted);
     font-weight: 300;
-    margin-bottom: 32px;
   }
 
-  .hero-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+  .hero-panel,
+  .feature-card,
+  .column-card {
+    background: var(--color-surface-strong);
+    border: 1px solid var(--color-border);
   }
 
-  .btn-primary,
-  .btn-ghost {
-    display: inline-block;
-    padding: 10px 18px;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .hero-panel {
+    padding: 22px;
+    align-self: end;
   }
 
-  .btn-primary {
-    background: var(--color-text);
-    color: var(--color-bg);
+  .hero-panel ul,
+  .column-card ul {
+    margin-top: 16px;
+    padding-left: 18px;
   }
 
-  .btn-ghost {
-    border: 0.5px solid var(--color-border-mid);
+  .hero-panel li,
+  .column-card li {
     color: var(--color-text-muted);
-  }
-
-  .btn-ghost:hover {
-    color: var(--color-text);
-  }
-
-  .summary,
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .summary {
-    border-top: 0.5px solid var(--color-border);
-    border-bottom: 0.5px solid var(--color-border);
-  }
-
-  .summary-item,
-  .card,
-  .feature-card {
-    padding: 24px var(--space-page);
-  }
-
-  .summary-item,
-  .card {
-    border-right: 0.5px solid var(--color-border);
-  }
-
-  .summary-item:last-child,
-  .card:last-child {
-    border-right: none;
-  }
-
-  .summary-item p,
-  .card p,
-  .feature-card p {
-    margin-top: 10px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.8;
-    color: var(--color-text-muted);
     font-weight: 300;
   }
 
-  .section {
-    padding: 52px 0 0;
+  .hero-panel li + li,
+  .column-card li + li {
+    margin-top: 10px;
   }
 
-  .section-heading {
-    padding: 0 var(--space-page) 22px;
-    max-width: 780px;
+  .section-head {
+    max-width: 760px;
+    margin-bottom: 22px;
   }
 
-  .section-heading h2 {
+  .section-head h2 {
     margin-top: 12px;
     font-family: var(--font-serif);
-    font-size: clamp(28px, 4vw, 42px);
+    font-size: clamp(28px, 4vw, 46px);
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 
-  .cards {
-    border-top: 0.5px solid var(--color-border);
+  .feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+    gap: 18px;
   }
 
-  .card {
-    display: block;
-    transition: background 0.12s ease;
+  .feature-stack {
+    display: grid;
+    gap: 18px;
   }
 
   .feature-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr);
-    gap: 24px;
-    border-top: 0.5px solid var(--color-border);
-    border-bottom: 0.5px solid var(--color-border);
-    color: inherit;
-    transition: background 0.12s ease;
-  }
-
-  .card:hover {
-    background: rgba(128, 128, 120, 0.04);
+    display: block;
+    padding: 24px;
+    transition: transform 0.12s ease, background 0.12s ease;
   }
 
   .feature-card:hover {
-    background: rgba(128, 128, 120, 0.04);
+    transform: translateY(-2px);
+    background: var(--color-bg);
   }
 
-  .card h3,
+  .feature-card-primary {
+    min-height: 100%;
+  }
+
   .feature-card h3 {
-    margin-top: 12px;
+    margin-top: 14px;
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: clamp(28px, 4vw, 42px);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .feature-stack .feature-card h3 {
+    font-size: 24px;
+  }
+
+  .feature-card p {
+    margin-top: 16px;
+    max-width: 720px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.85;
+    font-weight: 300;
   }
 
   .feature-meta {
     display: flex;
     flex-wrap: wrap;
-    align-content: flex-start;
     gap: 8px;
+    margin-top: 22px;
   }
 
   .feature-meta span {
-    border: 0.5px solid var(--color-border-mid);
-    padding: 5px 9px;
+    padding: 5px 8px;
+    border: 1px solid var(--color-border);
     font-size: 10px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-text-faint);
+    background: var(--color-surface);
   }
 
-  @media (max-width: 860px) {
-    .summary,
-    .cards {
-      grid-template-columns: 1fr;
-    }
+  .section-columns {
+    padding-bottom: 56px;
+  }
 
-    .summary-item,
-    .card {
-      border-right: none;
-      border-bottom: 0.5px solid var(--color-border);
-    }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
 
-    .summary .summary-item:last-child,
-    .cards .card:last-child {
-      border-bottom: none;
-    }
+  .column-card {
+    padding: 22px;
+  }
 
-    .feature-card {
+  @media (max-width: 920px) {
+    .hero,
+    .feature-grid,
+    .columns {
       grid-template-columns: 1fr;
     }
   }

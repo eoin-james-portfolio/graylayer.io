@@ -15,7 +15,7 @@ import PageHeader from '@/components/PageHeader.astro';
 
   <section class="research-grid">
     <article class="research-main">
-      <div class="research-block">
+      <div class="research-block section-card">
         <span class="block-label">Current thread</span>
         <h2>Language-conditioned control without retraining.</h2>
         <p>
@@ -30,7 +30,7 @@ import PageHeader from '@/components/PageHeader.astro';
         </p>
       </div>
 
-      <div class="research-block">
+      <div class="research-block section-card">
         <span class="block-label">Questions I care about</span>
         <ul>
           <li>RL architectures that separate reusable competence from task-specific objectives</li>
@@ -42,12 +42,12 @@ import PageHeader from '@/components/PageHeader.astro';
     </article>
 
     <aside class="research-side">
-      <div class="side-block">
+      <div class="side-block section-card">
         <span class="block-label">How I work</span>
         <p>I prefer research that ends in code, measurable outputs, and a system another engineer can understand.</p>
       </div>
 
-      <div class="side-block">
+      <div class="side-block section-card">
         <span class="block-label">Relevant outputs</span>
         <ul>
           <li><a href="/projects">Open-source repositories</a></li>
@@ -56,7 +56,7 @@ import PageHeader from '@/components/PageHeader.astro';
         </ul>
       </div>
 
-      <div class="side-block">
+      <div class="side-block section-card">
         <span class="block-label">Next additions</span>
         <p>Benchmark notes, project write-ups, and experiment details for current RL work.</p>
       </div>
@@ -68,23 +68,25 @@ import PageHeader from '@/components/PageHeader.astro';
   .research-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
-    border-top: 0.5px solid var(--color-border);
+    gap: 18px;
+    padding: 0 var(--space-page) 56px;
   }
 
-  .research-main,
   .research-side {
-    padding: 32px var(--space-page) 56px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .section-card {
+    padding: 24px;
+    background: var(--color-surface-strong);
+    border: 1px solid var(--color-border);
   }
 
   .research-main {
-    border-right: 0.5px solid var(--color-border);
-  }
-
-  .research-block + .research-block,
-  .side-block + .side-block {
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 0.5px solid var(--color-border);
+    display: grid;
+    gap: 14px;
   }
 
   .block-label {
@@ -134,11 +136,6 @@ import PageHeader from '@/components/PageHeader.astro';
   @media (max-width: 860px) {
     .research-grid {
       grid-template-columns: 1fr;
-    }
-
-    .research-main {
-      border-right: none;
-      border-bottom: 0.5px solid var(--color-border);
     }
   }
 </style>

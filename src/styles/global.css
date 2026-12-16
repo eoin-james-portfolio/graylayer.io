@@ -2,25 +2,32 @@
   --font-mono: 'DM Mono', monospace;
   --font-serif: 'Instrument Serif', serif;
 
-  --color-bg: #ffffff;
-  --color-text: #1a1a18;
-  --color-text-muted: #6b6b67;
-  --color-text-faint: #9e9e9a;
-  --color-border: rgba(26, 26, 24, 0.12);
-  --color-border-mid: rgba(26, 26, 24, 0.22);
+  --color-bg: #f3f1ec;
+  --color-surface: #fbfaf7;
+  --color-surface-strong: #f0eee8;
+  --color-text: #181714;
+  --color-text-muted: #55524c;
+  --color-text-faint: #7b756c;
+  --color-border: rgba(24, 23, 20, 0.12);
+  --color-border-mid: rgba(24, 23, 20, 0.2);
+  --color-accent: #181714;
 
-  --space-page: 40px;
-  --space-section: 72px;
+  --space-page: 32px;
+  --space-section: 56px;
+  --site-width: 1180px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #111110;
-    --color-text: #e8e8e4;
-    --color-text-muted: #8a8a84;
-    --color-text-faint: #5a5a56;
-    --color-border: rgba(232, 232, 228, 0.1);
-    --color-border-mid: rgba(232, 232, 228, 0.18);
+    --color-bg: #11110f;
+    --color-surface: #171613;
+    --color-surface-strong: #1d1b18;
+    --color-text: #ece8df;
+    --color-text-muted: #a59d92;
+    --color-text-faint: #746d63;
+    --color-border: rgba(236, 232, 223, 0.12);
+    --color-border-mid: rgba(236, 232, 223, 0.2);
+    --color-accent: #ece8df;
   }
 }
 
@@ -33,6 +40,9 @@
 body {
   font-family: var(--font-mono);
   background: var(--color-bg);
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.015), rgba(0, 0, 0, 0)),
+    radial-gradient(circle at top left, rgba(0, 0, 0, 0.025), transparent 28%);
   color: var(--color-text);
   font-size: 14px;
   line-height: 1.7;
@@ -41,6 +51,11 @@ body {
 
 main {
   min-height: calc(100vh - 140px);
+  width: min(100%, var(--site-width));
+  margin: 0 auto;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 a {
@@ -50,8 +65,13 @@ a {
 
 @media (max-width: 720px) {
   :root {
-    --space-page: 22px;
-    --space-section: 48px;
+    --space-page: 20px;
+    --space-section: 40px;
+  }
+
+  main {
+    border-left: none;
+    border-right: none;
   }
 }
 
@@ -118,14 +138,14 @@ a {
 .prose code {
   font-family: var(--font-mono);
   font-size: 12px;
-  background: var(--color-border);
+  background: var(--color-surface-strong);
   padding: 2px 5px;
 }
 
 .prose pre {
   font-family: var(--font-mono);
   font-size: 12px;
-  background: var(--color-border);
+  background: var(--color-surface-strong);
   padding: 16px 20px;
   overflow-x: auto;
   margin-bottom: 1.4em;
