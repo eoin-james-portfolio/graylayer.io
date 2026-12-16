@@ -18,7 +18,7 @@ skills:
   - label: Modelling
     items: [PyTorch, XGBoost]
 links:
-  - { label: GitHub, url: "https://github.com/graylayer-labs" }
+  - { label: GitHub, url: "https://github.com/eoin-james-portfolio" }
 ---
 
 Bio prose in Markdown.
@@ -28,11 +28,11 @@ All of `name`, `title`, `location`, `skills` and `links` are required (schema in
 
 ## Steps
 
-1. Branch and board item as in `site-new-project`.
+1. Branch and issue as in `site-new-project`.
 2. Edit `src/content/about.md`. Only state what the owner gave you; do not invent roles, dates or numbers.
 3. `npx astro check`, `npm run build`, view `/about/` with `npm run dev` and the footer on any page.
-4. Commit `docs(about): <what changed>`, hand to github-manager.
+4. Commit `docs(about): <what changed>`, then push and open a PR with `gh pr create`.
 
 ## What goes on the page
 
-Prose, skills and profile links only. github-manager's pre-push check blocks other personal details (eoin-james/claude-config#148 tracks that check), so do not add them to a branch you push.
+Prose, skills and profile links only.

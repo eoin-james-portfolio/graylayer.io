@@ -5,7 +5,7 @@ description: Use when changing how graylayer.io is built, deployed or served (Cl
 
 # site-hosting
 
-For the general Cloudflare playbook (accounts, tokens, wrangler, DNS in general) see claude-config #149; this file is only about this site.
+This file is only about this site's hosting.
 
 ## How the site is served
 
@@ -15,7 +15,7 @@ For the general Cloudflare playbook (accounts, tokens, wrangler, DNS in general)
 | DNS | Cloudflare zone `graylayer.io`, Free plan | Nameservers are Cloudflare's, set at Squarespace. DNSSEC off. No MX records: the domain has no email. |
 | Hosting | Cloudflare Worker `graylayer-io`, static assets from `dist/` | Config in `wrangler.jsonc`. Headers in `public/_headers`. |
 | Domains | `graylayer.io` and `www.graylayer.io` are Worker custom domains | Added in PR #35, cutover done 2026-10-19 (about 21:10). Cloudflare manages their DNS records and certificates. Also `workers.dev` and preview URLs are on (`workers_dev`, `preview_urls`). |
-| Build | Cloudflare Git integration on `graylayer-labs/graylayer.io` | Production (`main`): build `npm run build`, deploy `npx wrangler deploy`. Other branches (Previews Base): build `npm run build`, preview command `npx wrangler preview` (Worker Previews, open beta; one preview per branch). |
+| Build | Cloudflare Git integration on `eoin-james-portfolio/graylayer.io` | Production (`main`): build `npm run build`, deploy `npx wrangler deploy`. Other branches (Previews Base): build `npm run build`, preview command `npx wrangler preview` (Worker Previews, open beta; one preview per branch). |
 
 GitHub Pages is not fully gone yet: `.github/workflows/deploy.yml` and `public/CNAME` are still on `main` and the workflow runs on every push. Their removal is PR #41 (issue #34); it touches a protected path, so the owner merges it by hand. Do not remove them from a session. (PR #32 was closed in favour of #35, which merged and moved the domains to Cloudflare.) Check what serves the site: `dig +short graylayer.io A` (Cloudflare addresses) and `curl -sI https://graylayer.io | grep -i server` (`cloudflare`). To see which Worker, domains and DNS records are set, read `wrangler.jsonc` and the Cloudflare dashboard (Workers & Pages > graylayer-io > Settings > Domains & Routes; DNS > Records), or `npx wrangler deployments list`.
 
@@ -49,4 +49,4 @@ GitHub Pages is not fully gone yet: `.github/workflows/deploy.yml` and `public/C
 - The gate wants `Closes #N` and at most 400 changed lines (lockfiles excluded). A whole-site change needs the owner's bypass merge.
 - Changing `.github/workflows/*` touches a protected path: the owner merges that PR by hand.
 - Stacked PRs: merge without `--delete-branch`, or the child PR is closed instead of retargeted. After a squash merge, rebase the child with `git rebase --onto origin/main <old-parent-tip>` and push it as a new branch if a force-push is not allowed.
-- Remote writes (push, PR, issues) go through github-manager; commit locally.
+- Remote writes: push the branch and open a PR with `gh pr create`; never merge or deploy without the owner.

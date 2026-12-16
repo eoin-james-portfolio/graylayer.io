@@ -9,7 +9,7 @@ Posts live inside a project: `src/content/posts/<project-slug>/<post-slug>.md`, 
 
 ## Steps
 
-1. **Board item and branch** as in `site-new-project` (issue via github-manager, worktree, `npm ci`).
+1. **Issue and branch** as in `site-new-project` (issue, worktree, `npm ci`).
 2. **Create the file** with this frontmatter:
 
    ```md
@@ -29,12 +29,12 @@ Posts live inside a project: `src/content/posts/<project-slug>/<post-slug>.md`, 
 
    Keep `draft: true` while writing; set `false` when ready to publish. `part` numbers order the series and drive the previous/next cards; keep them unique per project.
 3. **Check.** `npx astro check`, `npm run build`. Drafts are hidden everywhere, including `npm run dev`, so to see one set `draft: false` temporarily and do not commit that by accident.
-4. **Preview URL.** After github-manager pushes and opens the draft PR, Cloudflare posts a "Workers Builds" check with a preview URL for the branch. Open `<preview>/projects/<project>/<post>/` and check: title, tags, part nav, code blocks, images.
+4. **Preview URL.** After you push and open the draft PR with `gh pr create --draft`, Cloudflare posts a "Workers Builds" check with a preview URL for the branch. Open `<preview>/projects/<project>/<post>/` and check: title, tags, part nav, code blocks, images.
 5. **Check the built HTML** (`npm run build`): in `dist/projects/<project>/<post>/index.html` there is `og:type` `article`, `article:published_time`, `article:tag`, and an absolute canonical link; `dist/rss.xml` has an `<item>` with the same canonical URL and `content:encoded` with the full body.
 6. **Syndication** (after the PR is merged and deployed):
    - dev.to: it imports from the RSS feed `https://graylayer.io/rss.xml`; confirm the post appears there with the canonical URL pointing back to graylayer.io. Setting that up is an owner step in his dev.to account; ask him if it has not been done.
    - LinkedIn: no automation. Give the owner the live post URL and a two-line summary to post himself.
-7. **Commit**: `feat(content): add <project> part <n>` (subject at most 72 characters), stage by name, hand to github-manager.
+7. **Commit**: `feat(content): add <project> part <n>` (subject at most 72 characters), stage by name, then push and open a PR.
 
 ## Gotchas
 
