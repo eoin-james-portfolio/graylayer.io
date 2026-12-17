@@ -6,7 +6,9 @@ node_modules/
 .DS_Store
 .astro/
 
-.claude/*
-!.claude/skills/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.idea/
 website/
 GrayLayer Redesign Plan.md

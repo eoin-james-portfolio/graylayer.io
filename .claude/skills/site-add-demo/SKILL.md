@@ -9,7 +9,7 @@ Demos are entries in the project's frontmatter `demos` list (`src/content/projec
 
 ## Steps
 
-1. Branch and board item as in `site-new-project`.
+1. Branch and issue as in `site-new-project`.
 2. Add to the frontmatter:
 
    ```yaml
@@ -25,7 +25,7 @@ Demos are entries in the project's frontmatter `demos` list (`src/content/projec
    - `widget`: rendered as an iframe like `iframe`, so it cannot point at a page of this site: `public/_headers` sends `X-Frame-Options: DENY`, which blocks framing our own pages too. A widget you build yourself needs an in-page Astro component added to the project page (a code change, not frontmatter), or a hosting change to `_headers` first (see `site-hosting`).
    - An empty `src: ""` renders nothing (example content uses it). Do not leave an empty src on real content.
 3. Check: `npx astro check`, `npm run build`, then `npm run dev` and open `/projects/<slug>/#demo`. Confirm it loads, is not blank, and works at phone width.
-4. Commit `feat(content): add <kind> demo to <slug>`, hand to github-manager.
+4. Commit `feat(content): add <kind> demo to <slug>`, then push and open a PR with `gh pr create`.
 
 ## Gotchas
 

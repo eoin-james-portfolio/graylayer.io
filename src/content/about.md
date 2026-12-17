@@ -20,7 +20,7 @@ skills:
       - Docker
       - GitHub Actions CI/CD
 links:
-  - { label: GitHub, url: "https://github.com/graylayer-labs" }
+  - { label: GitHub, url: "https://github.com/eoin-james-portfolio" }
 ---
 
 I'm an applied machine learning engineer based in Dublin. I focus on model design: choosing the right model for the data problem, and taking it all the way through to production.
